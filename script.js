@@ -1,12 +1,12 @@
 //Parte A: Las Funciones Asíncronas (Promesas)
-const conectarAlServidor= new Promise((resolve)=>{
+const conectarAlServidor= ()=> new Promise((resolve)=>{
     setTimeout(() => {
         resolve("Conexión establecida con el servidor Proxy...");
     }, 2000);
 
 });
 
-const bypasearFirewall= new Promise((resolve,reject)=>{
+const bypasearFirewall= ()=> new Promise((resolve,reject)=>{
     const posibleFalla= (Math.random() > 0.2);
     setTimeout(() => {
         if(posibleFalla){
@@ -17,7 +17,7 @@ const bypasearFirewall= new Promise((resolve,reject)=>{
     }, 3000);
 });
 
-const inyectarPayload= new Promise((resolve,reject)=>{
+const inyectarPayload= ()=> new Promise((resolve,reject)=>{
     const posibleError= (Math.random() > 0.3);
     setTimeout(() => {
         if(posibleError){
@@ -29,7 +29,7 @@ const inyectarPayload= new Promise((resolve,reject)=>{
 
 });
 
-const descargarActivos= new Promise((resolve,reject)=>{
+const descargarActivos= () => new Promise((resolve,reject)=>{
     const probaFallo= (Math.random() > 0.4);
     setTimeout(() => {
         if(probaFallo){
@@ -53,18 +53,18 @@ function mostrarOverlay(mostrar) {
 botonHack.addEventListener("click",()=>{
     listaLogs.textContent= "";
     mostrarOverlay(true);
-    conectarAlServidor 
+    conectarAlServidor() 
     .then((msg) => {
         agregarLog(msg);
-        return bypasearFirewall; 
+        return bypasearFirewall(); 
     })
     .then((msg) => {
         agregarLog(msg);
-        return inyectarPayload; 
+        return inyectarPayload(); 
     })
     .then((msg) => {
         agregarLog(msg);
-        return descargarActivos; 
+        return descargarActivos(); 
     })
     .then((msg) => {
         agregarLog(msg); 
